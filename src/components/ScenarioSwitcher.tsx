@@ -9,7 +9,7 @@ interface Props {
 export function ScenarioSwitcher({ value, onChange }: Props) {
   return (
     <div className="border-b border-dashed border-violet-300 bg-violet-50">
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-2.5 sm:flex-row sm:items-center sm:gap-4 sm:px-6">
+      <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-2.5 sm:flex-row sm:items-center sm:gap-4 sm:px-6">
         <p className="shrink-0 text-xs font-medium text-violet-800">
           Демо-режим · состояние заявки:
         </p>

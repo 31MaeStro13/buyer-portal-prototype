@@ -23,8 +23,8 @@ export function SummaryCard({ order, items, scenario }: Props) {
   return (
     <Card className="flex flex-col p-5 sm:p-6">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-          {isFinal ? 'Итого к оплате' : 'Сумма по подобранным'}
+        <h2 className="whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">
+          {isFinal ? 'Итого к оплате' : 'Сумма заявки'}
         </h2>
         {!isFinal && priced.length > 0 && <Badge tone="info">Предварительно</Badge>}
       </div>

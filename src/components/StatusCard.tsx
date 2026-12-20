@@ -89,11 +89,10 @@ export function StatusCard({ scenario, onExclude, onWait }: Props) {
           </p>
         </div>
       ) : (
-        <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-slate-50 px-3.5 py-2.5 text-xs text-slate-600 sm:text-sm">
+        <div className="mt-4 flex flex-col gap-1 rounded-xl bg-slate-50 px-3.5 py-2.5 text-xs text-slate-600 sm:text-sm">
           <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
             <Clock className="h-3.5 w-3.5 text-slate-400" /> Действий не требуется
           </span>
-          <span className="text-slate-300">·</span>
           <span>Дальше: {scenario.next}</span>
         </div>
       )}

@@ -43,9 +43,9 @@ export function ItemsSection({ items, onExclude, onWait }: Props) {
 
   return (
     <Card>
-      <div className="flex flex-col gap-3 border-b border-slate-100 p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-3 border-b border-slate-100 p-5 sm:p-6">
         <h2 className="text-lg font-semibold text-slate-900">Товары по заявке</h2>
-        <div className="flex flex-col gap-2 sm:flex-row">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex rounded-lg bg-slate-100 p-1" role="tablist">
             {tabs.map((t) => (
               <button
@@ -62,7 +62,7 @@ export function ItemsSection({ items, onExclude, onWait }: Props) {
               </button>
             ))}
           </div>
-          <label className="relative block">
+          <label className="relative block sm:w-72">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               type="search"
@@ -70,7 +70,7 @@ export function ItemsSection({ items, onExclude, onWait }: Props) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Поиск по названию или артикулу"
-              className="w-full rounded-lg border border-slate-200 py-2 pl-9 pr-3 text-sm outline-none placeholder:text-slate-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 sm:w-60"
+              className="w-full rounded-lg border border-slate-200 py-2 pl-9 pr-3 text-sm outline-none placeholder:text-slate-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
             />
           </label>
         </div>
@@ -80,21 +80,21 @@ export function ItemsSection({ items, onExclude, onWait }: Props) {
       <div className="hidden lg:block">
         <table className="w-full table-fixed text-sm">
           <colgroup>
-            <col className="w-12" />
+            <col className="w-11" />
             <col />
+            <col className="w-20" />
             <col className="w-24" />
             <col className="w-28" />
-            <col className="w-32" />
-            <col className="w-40" />
+            <col className="w-36" />
           </colgroup>
           <thead>
             <tr className="border-b border-slate-100 text-left text-xs font-medium uppercase tracking-wide text-slate-500">
-              <th className="py-3 pl-6 pr-2">№</th>
+              <th className="py-3 pl-5 pr-2">№</th>
               <th className="px-3 py-3">В заявке → предложение поставщика</th>
-              <th className="px-3 py-3 text-right">Кол-во</th>
-              <th className="px-3 py-3 text-right">Цена</th>
-              <th className="px-3 py-3 text-right">Сумма</th>
-              <th className="py-3 pl-3 pr-6">Отгрузка</th>
+              <th className="px-2 py-3 text-right">Кол-во</th>
+              <th className="px-2 py-3 text-right">Цена</th>
+              <th className="px-2 py-3 text-right">Сумма</th>
+              <th className="py-3 pl-3 pr-5">Отгрузка</th>
             </tr>
           </thead>
           <tbody>
@@ -103,20 +103,20 @@ export function ItemsSection({ items, onExclude, onWait }: Props) {
                 key={item.id}
                 className={`border-b border-slate-100 align-top last:border-0 ${rowBg(item)}`}
               >
-                <td className="py-3.5 pl-6 pr-2 tabular-nums text-slate-400">{item.id}</td>
+                <td className="py-3.5 pl-5 pr-2 tabular-nums text-slate-400">{item.id}</td>
                 <td className="px-3 py-3.5">
                   <Mapping item={item} onExclude={onExclude} onWait={onWait} />
                 </td>
-                <td className="whitespace-nowrap px-3 py-3.5 text-right tabular-nums text-slate-700">
+                <td className="whitespace-nowrap px-2 py-3.5 text-right tabular-nums text-slate-700">
                   {item.quantity} {item.unit}
                 </td>
-                <td className="whitespace-nowrap px-3 py-3.5 text-right tabular-nums text-slate-700">
+                <td className="whitespace-nowrap px-2 py-3.5 text-right tabular-nums text-slate-700">
                   {item.view === 'matched' && item.unitPriceKopecks != null ? formatKopecks(item.unitPriceKopecks) : <Dash />}
                 </td>
-                <td className="whitespace-nowrap px-3 py-3.5 text-right font-semibold tabular-nums text-slate-900">
+                <td className="whitespace-nowrap px-2 py-3.5 text-right font-semibold tabular-nums text-slate-900">
                   {item.view === 'matched' && item.lineTotalKopecks != null ? formatKopecks(item.lineTotalKopecks) : <NoPrice item={item} />}
                 </td>
-                <td className="py-3.5 pl-3 pr-6">
+                <td className="py-3.5 pl-3 pr-5">
                   <Eta item={item} />
                 </td>
               </tr>

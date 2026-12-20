@@ -8,7 +8,7 @@ export function PayerCard({ payer }: { payer: Order['payer'] }) {
     { label: 'ИНН', value: payer.inn, copy: true },
     { label: 'КПП', value: payer.kpp, copy: true },
     { label: 'Адрес', value: payer.address },
-    { label: 'Email для документов', value: payer.email },
+    { label: 'Email', value: payer.email },
   ];
 
   return (
