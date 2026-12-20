@@ -16,6 +16,9 @@ export function ItemsSection({ items, onExclude, onWait }: Props) {
   const [filter, setFilter] = useState<Filter>('all');
   const [query, setQuery] = useState('');
 
+  const pendingCount = items.filter((i) => i.view === 'pending' || i.view === 'decision').length;
+  const excludedCount = items.filter((i) => i.view === 'excluded').length;
+
   const counts = {
     all: items.length,
     matched: items.filter((i) => i.view === 'matched').length,
@@ -35,7 +38,7 @@ export function ItemsSection({ items, onExclude, onWait }: Props) {
   const tabs: { id: Filter; label: string }[] = [
     { id: 'all', label: 'Все' },
     { id: 'matched', label: 'Подобраны' },
-    { id: 'open', label: 'Без цены' },
+    { id: 'open', label: pendingCount === 0 && excludedCount > 0 ? 'Исключены' : 'Без цены' },
   ];
 
   return (
@@ -44,7 +47,7 @@ export function ItemsSection({ items, onExclude, onWait }: Props) {
         <div>
           <h2 className="text-lg font-semibold text-slate-900">Товары по заявке</h2>
           <p className="mt-0.5 text-sm text-slate-500">
-            Слева — как в вашей заявке, справа — что мы предлагаем от поставщика
+            Сверху — как в вашей заявке, ниже — что мы предлагаем от поставщика
           </p>
         </div>
         <div className="flex flex-col gap-2 sm:flex-row">
@@ -52,6 +55,7 @@ export function ItemsSection({ items, onExclude, onWait }: Props) {
             {tabs.map((t) => (
               <button
                 key={t.id}
+                type="button"
                 role="tab"
                 aria-selected={filter === t.id}
                 onClick={() => setFilter(t.id)}
@@ -67,6 +71,7 @@ export function ItemsSection({ items, onExclude, onWait }: Props) {
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               type="search"
+              aria-label="Поиск по названию или артикулу"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Поиск по названию или артикулу"
@@ -238,12 +243,14 @@ function Mapping({ item, onExclude, onWait }: { item: ViewItem; onExclude: () =>
           </div>
           <div className="mt-2 flex flex-wrap gap-2 pl-6">
             <button
+              type="button"
               onClick={onWait}
               className="rounded-md bg-white px-2.5 py-1 text-xs font-medium text-slate-800 ring-1 ring-inset ring-slate-300 hover:bg-slate-50"
             >
               Подождать
             </button>
             <button
+              type="button"
               onClick={onExclude}
               className="rounded-md bg-amber-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-amber-700"
             >

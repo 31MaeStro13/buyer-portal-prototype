@@ -10,9 +10,8 @@ interface Props {
   scenario: Scenario;
 }
 
-const invoiceHref = `${import.meta.env.BASE_URL}materials/invoice-demo.pdf`;
-
 export function SummaryCard({ order, items, scenario }: Props) {
+  const invoiceHref = `${import.meta.env.BASE_URL}${order.invoice.url.replace(/^\//, '')}`;
   const priced = items.filter((i) => i.view === 'matched');
   const pending = items.filter((i) => i.view === 'pending' || i.view === 'decision');
   const excluded = items.filter((i) => i.view === 'excluded');
@@ -115,6 +114,7 @@ export function SummaryCard({ order, items, scenario }: Props) {
           </>
         ) : (
           <button
+            type="button"
             disabled
             className="flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-slate-100 px-4 py-3 text-sm font-medium text-slate-400"
           >

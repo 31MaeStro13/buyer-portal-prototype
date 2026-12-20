@@ -23,6 +23,7 @@ export function ScenarioSwitcher({ value, onChange }: Props) {
             return (
               <button
                 key={s.id}
+                type="button"
                 role="tab"
                 aria-selected={active}
                 onClick={() => onChange(s.id)}

@@ -74,12 +74,14 @@ export function StatusCard({ scenario, onExclude, onWait }: Props) {
             {scenario.id === 'decision' && (
               <div className="mt-3 flex flex-wrap gap-2">
                 <button
+                  type="button"
                   onClick={onWait}
                   className="rounded-lg bg-white px-3 py-1.5 text-sm font-medium text-slate-800 ring-1 ring-inset ring-slate-300 hover:bg-slate-50"
                 >
                   Подождать поставку
                 </button>
                 <button
+                  type="button"
                   onClick={onExclude}
                   className="rounded-lg bg-amber-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-amber-700"
                 >
