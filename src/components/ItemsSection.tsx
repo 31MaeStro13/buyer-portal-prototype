@@ -202,8 +202,7 @@ function Eta({ item }: { item: ViewItem }) {
 function Mapping({ item, onExclude, onWait }: { item: ViewItem; onExclude: () => void; onWait: () => void }) {
   return (
     <div className="min-w-0">
-      <p className={`break-words text-sm text-slate-600 ${item.view === 'excluded' ? 'line-through decoration-slate-300' : ''}`}>
-        <span className="mr-1.5 text-xs text-slate-400">Запрос:</span>
+      <p className={`break-words text-sm text-slate-700 ${item.view === 'excluded' ? 'line-through decoration-slate-300' : ''}`}>
         {item.clientName}
       </p>
 
