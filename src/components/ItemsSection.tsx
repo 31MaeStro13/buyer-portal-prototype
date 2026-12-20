@@ -104,7 +104,7 @@ export function ItemsSection({ items, onExclude, onWait }: Props) {
                 className={`border-b border-slate-100 align-top last:border-0 ${rowBg(item)}`}
               >
                 <td className="py-3.5 pl-5 pr-2 tabular-nums text-slate-400">{item.id}</td>
-                <td className="px-3 py-3.5">
+                <td className="px-0.5 py-3.5">
                   <Mapping item={item} onExclude={onExclude} onWait={onWait} />
                 </td>
                 <td className="whitespace-nowrap px-2 py-3.5 text-right tabular-nums text-slate-700">
@@ -202,26 +202,26 @@ function Eta({ item }: { item: ViewItem }) {
 function Mapping({ item, onExclude, onWait }: { item: ViewItem; onExclude: () => void; onWait: () => void }) {
   return (
     <div className="min-w-0">
-      <p className={`break-words text-sm text-slate-700 ${item.view === 'excluded' ? 'line-through decoration-slate-300' : ''}`}>
+      <p className={`break-words px-2.5 text-sm text-slate-700 ${item.view === 'excluded' ? 'line-through decoration-slate-300' : ''}`}>
         {item.clientName}
       </p>
 
       {item.view === 'matched' && (
-        <div className="mt-2 rounded-lg border border-emerald-100 bg-emerald-50/50 px-2.5 py-1.5">
+        <div className="mt-1.5 rounded-lg border border-emerald-100 bg-emerald-50/50 px-2.5 py-1.5">
           <p className="break-words text-sm font-medium text-slate-900">{item.supplierName}</p>
           <p className="text-xs text-slate-500">Арт. {item.supplierSku}</p>
         </div>
       )}
 
       {item.view === 'pending' && (
-        <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-dashed border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-600">
+        <div className="mt-1.5 inline-flex items-center gap-1.5 rounded-lg border border-dashed border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-600">
           <Hourglass className="h-3.5 w-3.5 shrink-0 text-slate-400" />
           Ожидает подбора у поставщика
         </div>
       )}
 
       {item.view === 'decision' && (
-        <div className="mt-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2">
+        <div className="mt-1.5 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-2">
           <div className="flex items-center gap-1.5 text-xs font-medium text-amber-900 sm:text-sm">
             <CircleAlert className="h-4 w-4 shrink-0 text-amber-600" />
             Нет в наличии у поставщиков
@@ -246,7 +246,7 @@ function Mapping({ item, onExclude, onWait }: { item: ViewItem; onExclude: () =>
       )}
 
       {item.view === 'excluded' && (
-        <div className="mt-2">
+        <div className="mt-1.5 px-2.5">
           <Badge>
             <X className="h-3 w-3" /> Исключена по вашему решению
           </Badge>
