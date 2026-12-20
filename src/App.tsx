@@ -63,12 +63,12 @@ export default function App() {
       </header>
 
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
+        <div className="grid gap-3 lg:grid-cols-3 lg:items-end lg:gap-6">
+          <div className="lg:col-span-2">
             <p className="text-sm text-slate-500">Заявка на поставку</p>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">№ {order.number}</h1>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2 lg:justify-center">
             <Badge tone={scenario.action ? 'warning' : scenario.stage === 'fulfillment' ? 'success' : 'info'}>
               Обработка: {stage.title}
             </Badge>
