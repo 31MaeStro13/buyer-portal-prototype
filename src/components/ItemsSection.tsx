@@ -44,12 +44,7 @@ export function ItemsSection({ items, onExclude, onWait }: Props) {
   return (
     <Card>
       <div className="flex flex-col gap-3 border-b border-slate-100 p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
-        <div>
-          <h2 className="text-lg font-semibold text-slate-900">Товары по заявке</h2>
-          <p className="mt-0.5 text-sm text-slate-500">
-            Сверху — как в вашей заявке, ниже — что мы предлагаем от поставщика
-          </p>
-        </div>
+        <h2 className="text-lg font-semibold text-slate-900">Товары по заявке</h2>
         <div className="flex flex-col gap-2 sm:flex-row">
           <div className="flex rounded-lg bg-slate-100 p-1" role="tablist">
             {tabs.map((t) => (
@@ -75,7 +70,7 @@ export function ItemsSection({ items, onExclude, onWait }: Props) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Поиск по названию или артикулу"
-              className="w-full rounded-lg border border-slate-200 py-2 pl-9 pr-3 text-sm outline-none placeholder:text-slate-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 sm:w-64"
+              className="w-full rounded-lg border border-slate-200 py-2 pl-9 pr-3 text-sm outline-none placeholder:text-slate-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 sm:w-60"
             />
           </label>
         </div>
@@ -87,15 +82,15 @@ export function ItemsSection({ items, onExclude, onWait }: Props) {
           <colgroup>
             <col className="w-12" />
             <col />
-            <col className="w-28" />
+            <col className="w-24" />
             <col className="w-28" />
             <col className="w-32" />
-            <col className="w-44" />
+            <col className="w-40" />
           </colgroup>
           <thead>
             <tr className="border-b border-slate-100 text-left text-xs font-medium uppercase tracking-wide text-slate-500">
               <th className="py-3 pl-6 pr-2">№</th>
-              <th className="px-3 py-3">Ваша позиция → предложение поставщика</th>
+              <th className="px-3 py-3">В заявке → предложение поставщика</th>
               <th className="px-3 py-3 text-right">Кол-во</th>
               <th className="px-3 py-3 text-right">Цена</th>
               <th className="px-3 py-3 text-right">Сумма</th>
@@ -108,20 +103,20 @@ export function ItemsSection({ items, onExclude, onWait }: Props) {
                 key={item.id}
                 className={`border-b border-slate-100 align-top last:border-0 ${rowBg(item)}`}
               >
-                <td className="py-4 pl-6 pr-2 tabular-nums text-slate-400">{item.id}</td>
-                <td className="px-3 py-4">
+                <td className="py-3.5 pl-6 pr-2 tabular-nums text-slate-400">{item.id}</td>
+                <td className="px-3 py-3.5">
                   <Mapping item={item} onExclude={onExclude} onWait={onWait} />
                 </td>
-                <td className="whitespace-nowrap px-3 py-4 text-right tabular-nums text-slate-700">
+                <td className="whitespace-nowrap px-3 py-3.5 text-right tabular-nums text-slate-700">
                   {item.quantity} {item.unit}
                 </td>
-                <td className="whitespace-nowrap px-3 py-4 text-right tabular-nums text-slate-700">
+                <td className="whitespace-nowrap px-3 py-3.5 text-right tabular-nums text-slate-700">
                   {item.view === 'matched' && item.unitPriceKopecks != null ? formatKopecks(item.unitPriceKopecks) : <Dash />}
                 </td>
-                <td className="whitespace-nowrap px-3 py-4 text-right font-semibold tabular-nums text-slate-900">
+                <td className="whitespace-nowrap px-3 py-3.5 text-right font-semibold tabular-nums text-slate-900">
                   {item.view === 'matched' && item.lineTotalKopecks != null ? formatKopecks(item.lineTotalKopecks) : <NoPrice item={item} />}
                 </td>
-                <td className="py-4 pl-3 pr-6">
+                <td className="py-3.5 pl-3 pr-6">
                   <Eta item={item} />
                 </td>
               </tr>
@@ -138,29 +133,31 @@ export function ItemsSection({ items, onExclude, onWait }: Props) {
               <span className="w-5 shrink-0 pt-0.5 text-sm tabular-nums text-slate-400">{item.id}</span>
               <div className="min-w-0 flex-1">
                 <Mapping item={item} onExclude={onExclude} onWait={onWait} />
-                <dl className="mt-3 grid grid-cols-3 gap-2 rounded-lg bg-slate-50 p-3 text-sm">
+                <dl className="mt-2.5 grid grid-cols-3 gap-2 rounded-lg bg-slate-50 px-3 py-2 text-sm">
                   <div>
-                    <dt className="text-xs text-slate-500">Кол-во</dt>
+                    <dt className="text-[11px] text-slate-500">Кол-во</dt>
                     <dd className="tabular-nums text-slate-800">
                       {item.quantity} {item.unit}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-slate-500">Цена</dt>
+                    <dt className="text-[11px] text-slate-500">Цена</dt>
                     <dd className="tabular-nums text-slate-800">
                       {item.view === 'matched' && item.unitPriceKopecks != null ? formatKopecks(item.unitPriceKopecks) : <Dash />}
                     </dd>
                   </div>
                   <div className="text-right">
-                    <dt className="text-xs text-slate-500">Сумма</dt>
+                    <dt className="text-[11px] text-slate-500">Сумма</dt>
                     <dd className="font-semibold tabular-nums text-slate-900">
                       {item.view === 'matched' && item.lineTotalKopecks != null ? formatKopecks(item.lineTotalKopecks) : <NoPrice item={item} />}
                     </dd>
                   </div>
                 </dl>
-                <div className="mt-2">
-                  <Eta item={item} />
-                </div>
+                {item.view === 'matched' && item.shippingEta && (
+                  <div className="mt-2">
+                    <Eta item={item} />
+                  </div>
+                )}
               </div>
             </div>
           </li>
@@ -168,7 +165,7 @@ export function ItemsSection({ items, onExclude, onWait }: Props) {
       </ul>
 
       {visible.length === 0 && (
-        <p className="p-8 text-center text-sm text-slate-500">Ничего не найдено. Попробуйте изменить запрос или фильтр.</p>
+        <p className="p-8 text-center text-sm text-slate-500">Ничего не найдено. Измените запрос или фильтр.</p>
       )}
     </Card>
   );
@@ -185,8 +182,8 @@ function Dash() {
 }
 
 function NoPrice({ item }: { item: ViewItem }) {
-  if (item.view === 'excluded') return <span className="text-xs font-normal text-slate-400">не входит</span>;
-  return <span className="text-xs font-normal text-slate-500">цена уточняется</span>;
+  if (item.view === 'excluded') return <span className="text-xs font-normal text-slate-400">исключена</span>;
+  return <span className="text-xs font-normal text-slate-500">не оценено</span>;
 }
 
 function Eta({ item }: { item: ViewItem }) {
@@ -198,50 +195,43 @@ function Eta({ item }: { item: ViewItem }) {
       </span>
     );
   }
-  if (item.view === 'excluded') return null;
-  return <span className="text-xs text-slate-400">Срок станет известен после подбора</span>;
+  if (item.view === 'excluded') return <Dash />;
+  return <span className="text-xs text-slate-400">после подбора</span>;
 }
 
 function Mapping({ item, onExclude, onWait }: { item: ViewItem; onExclude: () => void; onWait: () => void }) {
   return (
     <div className="min-w-0">
-      <p className="text-[11px] font-medium uppercase tracking-wide text-slate-400">В заявке</p>
-      <p className={`break-words text-slate-600 ${item.view === 'excluded' ? 'line-through decoration-slate-300' : ''}`}>
+      <p className={`break-words text-sm text-slate-600 ${item.view === 'excluded' ? 'line-through decoration-slate-300' : ''}`}>
+        <span className="mr-1.5 text-xs text-slate-400">Запрос:</span>
         {item.clientName}
       </p>
 
-      <div className="my-1.5 flex items-center gap-1.5 text-slate-300" aria-hidden>
+      <div className="my-1 flex items-center text-slate-300" aria-hidden>
         <ArrowDown className="h-3.5 w-3.5" />
       </div>
 
       {item.view === 'matched' && (
-        <div className="rounded-lg border border-emerald-100 bg-emerald-50/50 px-3 py-2">
-          <p className="text-[11px] font-medium uppercase tracking-wide text-emerald-700">Предлагаем</p>
-          <p className="break-words font-medium text-slate-900">{item.supplierName}</p>
-          <p className="mt-0.5 text-xs text-slate-500">Арт. {item.supplierSku}</p>
+        <div className="rounded-lg border border-emerald-100 bg-emerald-50/50 px-2.5 py-1.5">
+          <p className="break-words text-sm font-medium text-slate-900">{item.supplierName}</p>
+          <p className="text-xs text-slate-500">Арт. {item.supplierSku}</p>
         </div>
       )}
 
       {item.view === 'pending' && (
-        <div className="flex items-start gap-2 rounded-lg border border-dashed border-slate-300 px-3 py-2">
-          <Hourglass className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
-          <div>
-            <p className="font-medium text-slate-700">Ожидает подбора</p>
-            <p className="text-xs text-slate-500">Менеджер ищет подходящий товар у поставщиков. Позиция не потеряна.</p>
-          </div>
+        <div className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-600">
+          <Hourglass className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+          Ожидает подбора у поставщика
         </div>
       )}
 
       {item.view === 'decision' && (
         <div className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2">
-          <div className="flex items-start gap-2">
-            <CircleAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-            <div>
-              <p className="font-medium text-amber-900">Нет в наличии у поставщиков</p>
-              <p className="text-xs text-amber-900/80">Подождать поставку (срок уточним) или исключить из заказа?</p>
-            </div>
+          <div className="flex items-center gap-1.5 text-xs font-medium text-amber-900 sm:text-sm">
+            <CircleAlert className="h-4 w-4 shrink-0 text-amber-600" />
+            Нет в наличии у поставщиков
           </div>
-          <div className="mt-2 flex flex-wrap gap-2 pl-6">
+          <div className="mt-2 flex flex-wrap gap-2">
             <button
               type="button"
               onClick={onWait}
@@ -261,11 +251,9 @@ function Mapping({ item, onExclude, onWait }: { item: ViewItem; onExclude: () =>
       )}
 
       {item.view === 'excluded' && (
-        <div className="flex items-center gap-2">
-          <Badge>
-            <X className="h-3 w-3" /> Исключена по вашему решению
-          </Badge>
-        </div>
+        <Badge>
+          <X className="h-3 w-3" /> Исключена по вашему решению
+        </Badge>
       )}
     </div>
   );
